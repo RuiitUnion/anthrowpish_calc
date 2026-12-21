@@ -28,7 +28,7 @@
 
 ## 使用方法
 
-1. 保存 `index.html`，用现代浏览器打开。
+1. 保存 `index.html`，用现代浏览器打开 [链接](https://ruiitunion.github.io/anthrowpish_calc/)。
 2. 右侧运算，左侧 `Diarrheo Command` 实时展示系统内部安全心情。
 3. 顶部套餐按钮查看升级选项（演示不扣款）。
 4. `Lang: EN / 中文` 切换语言；终端右上角可折叠。
