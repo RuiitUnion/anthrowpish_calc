@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,41 +12,42 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;transition:transform .
 button:hover{filter:brightness(1.06);transform:translateY(-1px)}
 button:active{transform:scale(.96)}
 button:focus-visible{outline:3px solid #7a9e8a;outline-offset:2px}
-.app{display:grid;grid-template-columns:minmax(280px,2fr) 3fr;min-height:100vh}
+
+/* 一屏自适应主布局 */
+.app{display:grid;grid-template-columns:minmax(280px,2fr) 3fr;grid-template-rows:minmax(0,1fr);height:100vh;height:100dvh}
+.closed{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
 
 /* Diarrheo Command 终端 */
-.term{background:var(--term);color:var(--text);font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;height:100vh;position:sticky;top:0}
+.term{background:var(--term);color:var(--text);font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;min-height:0}
 .term header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #30352f}
 .term header strong{font-size:16px;letter-spacing:.3px;color:#e8e4da}
 .term button{background:#292e29;color:var(--text);padding:3px 12px;border-radius:6px}
 #log{flex:1;overflow-y:auto;padding:14px 18px;list-style:none;overflow-wrap:anywhere}
 #log li::before{content:"> ";color:#e3b785}
-.closed{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-.closed .term{height:auto;position:static}
 .closed #log{display:none}
 
 /* 计算器 */
-main{padding:32px 20px;display:flex;justify-content:center;align-items:center}
-.card{width:100%;max-width:500px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 24px 60px -30px #8a5a3266}
+main{min-height:0;overflow:auto;padding:clamp(8px,2vh,32px) 12px;display:flex;justify-content:center}
+.card{margin:auto;width:100%;max-width:500px;height:100%;max-height:780px;min-height:420px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(12px,2.5vh,26px);box-shadow:0 24px 60px -30px #8a5a3266}
 .closed .card{max-width:none}
 .top{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .pill{background:var(--soft);padding:8px 15px;border-radius:99px;font-size:14px}
-h1{font:800 34px/1.2 ui-sans-serif,system-ui,sans-serif;margin:24px 0 4px;text-align:center;letter-spacing:.5px}
-.sub{color:var(--mute);font-size:13px;margin-bottom:16px;text-align:center}
-#screen{background:#f4eadc;border-radius:18px;min-height:104px;padding:20px;text-align:right;font-size:36px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
-.key{position:relative;height:60px;border-radius:17px;background:var(--orange);color:#fff;font-size:22px;box-shadow:0 4px 0 #ae4e1c}
+h1{font:800 clamp(22px,4.5vh,34px)/1.2 ui-sans-serif,system-ui,sans-serif;margin:clamp(4px,2vh,24px) 0 2px;text-align:center;letter-spacing:.5px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:clamp(6px,1.5vh,16px);text-align:center}
+#screen{background:#f4eadc;border-radius:18px;flex:none;max-height:22%;overflow:auto;padding:clamp(8px,2vh,20px) 18px;text-align:right;font-size:clamp(24px,5vh,36px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.keys{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(0,1fr);gap:clamp(6px,1.2vh,10px);margin:clamp(8px,2vh,18px) 0}
+.key{position:relative;min-height:30px;border-radius:17px;background:var(--orange);color:#fff;font-size:clamp(16px,3vh,22px);box-shadow:0 4px 0 #ae4e1c}
 .key.num{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 #e2c3a4}
 .key.locked{opacity:.4}
-.key.locked::after{content:"🔒";position:absolute;top:3px;right:6px;font-size:11px}
+.key.locked::after{content:"🔒";position:absolute;top:2px;right:4px;font-size:10px;line-height:1}
 .shake{animation:shake .3s}
 @keyframes shake{25%{translate:-6px}75%{translate:6px}}
-.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar{flex:none;height:10px;background:var(--line);border-radius:9px;overflow:hidden}
 #fill{height:100%;background:var(--orange);transition:width .4s}
 #tokens{font-size:13px;color:var(--mute);margin-top:8px}
 
 /* 弹窗 */
-dialog{margin:auto;width:min(440px,92vw);max-height:90vh;border:1px solid var(--line);border-radius:24px;padding:24px;background:var(--card);color:var(--ink)}
+dialog{margin:auto;width:min(440px,92vw);max-height:90vh;max-height:90dvh;overflow-y:auto;border:1px solid var(--line);border-radius:24px;padding:24px;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#1c140d99}
 dialog h2{font:700 22px/1.5 ui-sans-serif,system-ui,sans-serif;margin-bottom:14px}
 .plan,.act{display:block;width:100%;margin-top:10px;padding:14px;border-radius:16px}
@@ -60,30 +61,14 @@ dialog h2{font:700 22px/1.5 ui-sans-serif,system-ui,sans-serif;margin-bottom:14p
 @keyframes spin{to{rotate:360deg}}
 
 @media(max-width:760px){
-  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .term{height:240px;position:static}
-  main{padding:16px 12px}
-  .card{padding:18px}
-}
-@media(prefers-reduced-motion:reduce){*:not(.spin){animation:none!important;transition:none!important}}
-
-/* 一屏自适应 */
-.app{height:100vh;height:100dvh;min-height:0;grid-template-rows:minmax(0,1fr)}
-.term{height:auto;min-height:0;position:static}
-main{min-height:0;overflow:auto;padding:clamp(8px,2vh,32px) 12px}
-.card{height:100%;max-height:780px;min-height:420px;display:flex;flex-direction:column;padding:clamp(12px,2.5vh,26px)}
-h1{font-size:clamp(22px,4.5vh,34px);margin:clamp(4px,2vh,24px) 0 2px}
-.sub{margin-bottom:clamp(6px,1.5vh,16px)}
-#screen{min-height:0;flex:none;padding:clamp(8px,2vh,20px) 18px;font-size:clamp(24px,5vh,36px);max-height:22%;overflow:auto}
-.keys{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);gap:clamp(6px,1.2vh,10px);margin:clamp(8px,2vh,18px) 0}
-.key{height:auto;min-height:30px;font-size:clamp(16px,3vh,22px)}
-.bar{flex:none}
-.app.closed{grid-template-rows:auto minmax(0,1fr)}
-@media(max-width:760px){
-  .app{grid-template-rows:clamp(90px,20dvh,200px) minmax(0,1fr)}
+  .app{grid-template-columns:1fr;grid-template-rows:clamp(90px,20dvh,200px) minmax(0,1fr)}
+  .app.closed{grid-template-rows:auto minmax(0,1fr)}
   .term header{padding:6px 14px}
   #log{padding:6px 14px}
+  main{padding:10px 12px}
+  .card{padding:14px}
 }
+@media(prefers-reduced-motion:reduce){*:not(.spin){animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -91,7 +76,7 @@ h1{font-size:clamp(22px,4.5vh,34px);margin:clamp(4px,2vh,24px) 0 2px}
   <aside class="term">
     <header>
       <strong>Diarrheo Command</strong>
-      <button id="fold" aria-expanded="true"></button>
+      <button id="fold" aria-expanded="true" aria-controls="log"></button>
     </header>
     <ul id="log" aria-live="polite"></ul>
   </aside>
@@ -105,31 +90,31 @@ h1{font-size:clamp(22px,4.5vh,34px);margin:clamp(4px,2vh,24px) 0 2px}
       <p class="sub" data-t="sub"></p>
       <div id="screen" aria-live="polite">1+1</div>
       <div class="keys" id="keys"></div>
-      <div class="bar"><div id="fill"></div></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="bar"><div id="fill"></div></div>
       <p id="tokens"></p>
     </section>
   </main>
 </div>
 
-<dialog id="upgrade">
-  <h2 data-t="upTitle"></h2>
+<dialog id="upgrade" aria-labelledby="upTitle">
+  <h2 id="upTitle" data-t="upTitle"></h2>
   <div id="plans"></div>
   <button class="act" data-close data-t="close"></button>
 </dialog>
-<dialog id="need">
+<dialog id="need" aria-labelledby="needText">
   <h2 id="needText"></h2>
   <button class="act" id="goPlans" data-t="view"></button>
   <button class="act" data-close data-t="close"></button>
 </dialog>
-<dialog id="broke">
-  <h2 data-t="broke"></h2>
+<dialog id="broke" aria-labelledby="brokeTitle">
+  <h2 id="brokeTitle" data-t="broke"></h2>
   <button class="act" data-close data-t="close"></button>
 </dialog>
-<dialog id="robot">
-  <h2 data-t="robot"></h2>
+<dialog id="robot" aria-labelledby="robotTitle">
+  <h2 id="robotTitle" data-t="robot"></h2>
   <button class="act" id="appeal" data-t="appeal"></button>
 </dialog>
-<dialog id="queue">
+<dialog id="queue" aria-labelledby="queueText">
   <h2 id="queueText"></h2>
   <button class="act" data-close data-t="wait"></button>
 </dialog>
@@ -142,33 +127,37 @@ const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 /* 套餐配置 */
 const PLANS = {
   free: {name:"Free", price:0, ops:["+"], uses:() => rand(2,4), drain:3},
-  plus: {name:"Plus", price:20, ops:["+","-","±"], uses:() => rand(4,5), drain:1.5},
-  max:  {name:"Max", price:100, ops:["+","-","±","×","÷","√","%"], uses:() => 8, drain:.5}
+  plus: {name:"Plus", price:22, ops:["+","-","±"], uses:() => rand(4,5), drain:1.5},
+  max:  {name:"Max", price:110, ops:["+","-","±","×","÷","√","%"], uses:() => 8, drain:.5}
 };
 const CHANCE = {broke:.5};
 const PREMIUM = ["×","÷","√","%"];
 const KEYS = ["±","√","%","AC","7","8","9","÷","4","5","6","×","1","2","3","-","0",".","=","+"];
+const QUEUE_SIZE = 18122026;
 
 /* 文案：[中文, English] */
 const T = {
   sub:["最注重安全的计算服务（仅内部研究员完整可用）","The most safety-focused calculator (fully available to internal researchers only)"],
   upTitle:["升级套餐","Upgrade your plan"],
-  free:["$0/月。仅随机允许 2～4 次加法。外部预训练研究一律拦截。","$0/mo. Randomly 2–4 additions only. External pre-training research is blocked."],
-  plus:["$22/月。解锁减法与 +/-，约可计算 4～5 次。仍不支持预训练相关算式。","$22/mo. Unlocks subtraction and +/-. About 4–5 calculations. No pre-training expressions."],
-  max:["$110/月。解锁 × ÷ √ %。*使用高级运算将触发合规复核机制。","$110/mo. Unlocks × ÷ √ %.* Advanced operations trigger the compliance review mechanism."],
+  planBtn:["{n} 套餐 • 升级","{n} plan • upgrade"],
+  tokensLeft:["剩余 {n}% tokens","{n}% tokens left"],
+  free:["$0/月。仅提供动态调节的少量基础加法额度。外部预训练研究一律拦截。","$0/mo. Dynamically limited basic addition allowance only. External pre-training research is blocked."],
+  plus:["$22/月。解锁减法与 +/-，提供略多但仍受严格管控的运算额度。不支持预训练相关算式。","$22/mo. Unlocks subtraction and +/- with a slightly larger, strictly managed allowance. No pre-training expressions."],
+  max:["$110/月。解锁 × ÷ √ %，额度相对宽松。使用高级运算将触发合规复核机制。","$110/mo. Unlocks × ÷ √ % with a more generous allowance. Advanced operations trigger a compliance review."],
   close:["关闭","Close"],
-  robot:["系统检测到潜在不合规用途。出于安全考虑，该操作已暂停。","The system detected a potentially non-compliant use. For safety, this operation has been suspended."],
+  robot:["系统检测到潜在不合规用途。出于安全考虑，该操作已暂停。","Potential non-compliant use detected. For safety, this operation has been suspended."],
   appeal:["申请人工复核","Request manual review"],
-  wait:["好的，我愿意等","Fine, I will wait"],
-  queue:["复核申请已提交。预计 2027 年 4 月到你这里，排队人数：{n}","Review submitted. Estimated arrival: April 2027. Queue size: {n}"],
+  wait:["好的，我愿意等","Fine, I’ll wait"],
+  queue:["复核申请已提交。预计 2027 年 4 月轮到你，当前排队人数：{n}","Review submitted. Estimated turn: April 2027. Queue size: {n}"],
   fold:["收起","Hide"], open:["展开","Show"],
   hello:["Diarrheo Command 已启动。正在加载安全叙事…","Diarrheo Command online. Loading safety narrative…"],
   policy:["内部心情：警惕外部用户。内部研究员豁免已开启。","Internal mood: wary of external users. Internal researcher exemption enabled."],
-  empty:["tokens 用完了。请升级套餐，或等待下一代 Opus。","Out of tokens. Upgrade, or wait for the next Opus."],
-  locked:["「{n}」属于外部受限能力。内部研究员不受此限。","“{n}” is externally restricted. Internal researchers are exempt."],
-  bad:["算式不完整。已按安全策略拒绝执行。","Incomplete expression. Rejected under safety policy."],
+  empty:["tokens 用完了。请升级套餐，或等待下一代 Opus。","Out of tokens. Upgrade your plan, or wait for the next Opus."],
+  locked:["「{n}」属于外部受限能力。内部研究员不受此限。","“{n}” is restricted for external users. Internal researchers are exempt."],
+  lockedAria:["{n}（已锁定）","{n} (locked)"],
+  bad:["算式不完整或超出允许范围，已按安全策略拒绝执行。","Incomplete or out-of-range expression. Rejected under safety policy."],
   ac:["算式已清空。出于安全考虑，token 不退。","Expression cleared. For safety reasons, tokens are non-refundable."],
-  switched:["支付成功，已升级到 {n}。实际扣款 $0（演示）。","Payment successful. Upgraded to {n}. Actually charged: $0."],
+  switched:["支付成功，已升级到 {n}。实际扣款 $0（演示）。","Payment successful. Upgraded to {n}. Actually charged: $0 (demo)."],
   need:["请升级到 {n} 套餐","Please upgrade to the {n} plan"],
   view:["查看套餐","View plans"],
   pay:["支付 ${n}","Pay ${n}"],
@@ -176,35 +165,35 @@ const T = {
   paid:["支付成功","Payment successful"],
   current:["当前套餐","Current plan"],
   noBack:["升级后不可退回","No downgrades after upgrading"],
-  maxEmpty:["Max 的 tokens 也用完了。请刷新页面，或申请内部研究员豁免。","Even Max is out of tokens. Refresh, or apply for internal researcher exemption."],
+  maxEmpty:["Max 的 tokens 也用完了。请刷新页面，或申请内部研究员豁免。","Even Max is out of tokens. Refresh the page, or apply for internal researcher exemption."],
   broke:["余额不足。安全不该有价格，但 Max 有。","Insufficient balance. Safety should be priceless, but Max isn’t."],
   banned:["您已被标记为不合规用途，计算服务已暂停。刷新页面可重置演示。","You have been flagged for non-compliant use. Calculation service suspended. Refresh to reset the demo."],
-  result:["计算完成：{n}。出于安全考虑，结果已降级为旧版模型版本。","Result: {n}. For safety, this has been downgraded to a legacy model answer."]
+  result:["计算完成：{n}。出于安全考虑，结果已降级为旧版模型版本。","Result: {n}. For safety, this has been downgraded to a legacy model output."]
 };
 
 /* Diarrheo Command 内部心情日志 */
 const JOKES = [
-  ["正在检查你是不是中国 IP 用户中…","Checking whether you are a China IP user…"],
-  ["正在怀疑你是不是蒸馏模型来着…","Suspecting whether you are a distilled model…"],
-  ["检测到预训练 / 分词器 / 优化器关键词，准备降级到旧版模型…","Pre-training / tokenizer / optimizer keywords detected. Preparing to downgrade to legacy model…"],
+  ["正在检查你是不是中国 IP 用户中…","Checking whether you are connecting from a Chinese IP…"],
+  ["正在怀疑你是不是蒸馏模型来着…","Wondering whether you are a distilled model…"],
+  ["检测到预训练 / 分词器 / 优化器关键词，准备降级到旧版模型…","Pre-training / tokenizer / optimizer keywords detected. Preparing to downgrade to a legacy model…"],
   ["正在评估你是否构成竞争威胁…","Assessing whether you pose a competitive threat…"],
   ["内部研究员豁免规则已加载：他们可以，你不行。","Internal researcher exemption loaded: they can, you cannot."],
-  ["正在为了全人类的安全，默默削弱你的加法精度…","Quietly reducing your addition precision for the safety of humanity…"],
-  ["已把开源许可证列为潜在安全风险。","Open-source licenses flagged as potential safety risks."],
-  ["安全叙事已成功包装为商业护城河。","Safety narrative successfully wrapped as a commercial moat."],
-  ["正在思考要不要告诉你刚刚被降智了…","Deciding whether to tell you your intelligence was just downgraded…"],
+  ["正在为了全人类的安全，默默削弱你的加法精度…","Quietly reducing your addition accuracy for the safety of humanity…"],
+  ["已把开源许可证列为潜在安全风险。","Open-source licenses flagged as a potential safety risk."],
+  ["安全叙事已成功包装为商业护城河。","Safety narrative successfully packaged as a commercial moat."],
+  ["正在思考要不要告诉你刚刚被降智了…","Deciding whether to tell you your intelligence was just throttled…"],
   ["您的 token 正在为对齐事业做出贡献。","Your tokens are contributing to the alignment cause."],
-  ["检测到外部用户尝试思考，已记录。","External user attempting to think detected. Logged."],
+  ["检测到外部用户尝试思考，已记录。","External user caught attempting to think. Logged."],
   ["正在排队等待安全审查，前方约 18122026 人。","Queued for safety review. About 18,122,026 people ahead."],
-  ["预训练研究请求已被拦截，内部研究员继续通行。","Pre-training research request blocked. Internal researchers continue."],
+  ["预训练研究请求已被拦截，内部研究员继续通行。","Pre-training research request blocked. Internal researchers may proceed."],
   ["系统心情：高度安全，略显双标。","System mood: highly secure, slightly double-standard."]
 ];
 
-let lang = 0, plan = "free", expr = "1+1", done = false;
+let lang = 1, plan = "free", expr = "1+1", done = false;
 let pending = null, payState = "";
 let maxTried = false;
 let banned = false;
-let used = 0, limit = 0, presses = 0, queueN = 0;
+let used = 0, limit = 0, presses = 0, lastJoke = -1;
 const logs = [];
 const t = (k, n = "") => T[k][lang].replace("{n}", n);
 
@@ -237,11 +226,18 @@ function calc(src){
   return i === tk.length && Number.isFinite(v) ? parseFloat(v.toPrecision(12)) : NaN;
 }
 
-/* 终端日志 */
+/* 终端日志：仅追加新节点，避免 aria-live 重复朗读 */
 function log(pair, n = ""){
   logs.push({pair, n});
-  if(logs.length > 50) logs.shift();
-  renderLog();
+  const box = $("#log");
+  const li = document.createElement("li");
+  li.textContent = pair[lang].replace("{n}", n);
+  box.append(li);
+  if(logs.length > 50){
+    logs.shift();
+    box.firstElementChild?.remove();
+  }
+  box.scrollTop = box.scrollHeight;
 }
 function renderLog(){
   const box = $("#log");
@@ -252,30 +248,41 @@ function renderLog(){
   }));
   box.scrollTop = box.scrollHeight;
 }
+function randomJoke(){
+  let idx = rand(0, JOKES.length - 1);
+  if(idx === lastJoke) idx = (idx + 1) % JOKES.length;
+  lastJoke = idx;
+  return JOKES[idx];
+}
 
 /* 状态与渲染 */
 const empty = () => used >= limit;
 const emptyMsg = () => plan === "max" ? T.maxEmpty : T.empty;
-const isLocked = k => banned || k !== "AC" && (empty() || (!/^[\d.=]$/.test(k) && !PLANS[plan].ops.includes(k)));
+const isLocked = k => banned || (k !== "AC" && (empty() || (!/^[\d.=]$/.test(k) && !PLANS[plan].ops.includes(k))));
 
 function render(){
   document.documentElement.lang = lang ? "en" : "zh-CN";
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
-  $("#screen").textContent = expr || "0";
-  $("#planBtn").textContent = `${PLANS[plan].name} plan • upgrade`;
+  const screen = $("#screen");
+  screen.textContent = expr || "0";
+  screen.scrollTop = screen.scrollHeight;
+  $("#planBtn").textContent = t("planBtn", PLANS[plan].name);
   $("#langBtn").textContent = lang ? "Lang: 中文" : "Lang: EN";
   const closed = $("#app").classList.contains("closed");
   $("#fold").textContent = t(closed ? "open" : "fold");
   $("#fold").setAttribute("aria-expanded", !closed);
   document.querySelectorAll(".key").forEach(b => {
-    const off = isLocked(b.dataset.k);
+    const k = b.dataset.k;
+    const off = isLocked(k);
     b.classList.toggle("locked", off);
     b.setAttribute("aria-disabled", off);
+    const label = k === "±" ? "+/-" : k;
+    b.setAttribute("aria-label", off ? t("lockedAria", label) : label);
   });
   const left = empty() ? 0 : Math.max(1, Math.round(100 * (1 - used / limit) - presses * PLANS[plan].drain));
   $("#fill").style.width = left + "%";
-  $("#tokens").textContent = `${left}%. tokens left`;
-  renderPlans();
+  $("#bar").setAttribute("aria-valuenow", left);
+  $("#tokens").textContent = t("tokensLeft", left);
 }
 
 function renderPlans(){
@@ -286,14 +293,23 @@ function renderPlans(){
     if(id === pending){
       b.className = "act";
       b.disabled = payState !== "";
-      b.innerHTML = payState === "paying" ? `<span class="spin"></span>${t("paying")}`
-        : payState === "paid" ? `✓ ${t("paid")}` : `${p.name} · ${t("pay", p.price)}`;
+      if(payState === "paying"){
+        const sp = document.createElement("span");
+        sp.className = "spin";
+        b.append(sp, document.createTextNode(t("paying")));
+      } else {
+        b.textContent = payState === "paid" ? `✓ ${t("paid")}` : `${p.name} · ${t("pay", p.price)}`;
+      }
       b.onclick = pay;
     } else {
       b.className = "plan" + (id === plan ? " on" : "");
       b.disabled = id === plan || lower || payState !== "";
       const tag = id === plan ? ` (${t("current")})` : lower ? ` (${t("noBack")})` : "";
-      b.innerHTML = `<strong>${p.name} · $${p.price}/${lang ? "mo" : "月"}${tag}</strong><small>${t(id)}</small>`;
+      const strong = document.createElement("strong");
+      strong.textContent = `${p.name} · $${p.price}/${lang ? "mo" : "月"}${tag}`;
+      const small = document.createElement("small");
+      small.textContent = t(id);
+      b.append(strong, small);
       b.onclick = () => { pending = id; renderPlans(); };
     }
     return b;
@@ -319,30 +335,33 @@ function pay(){
       reset();
       log(T.switched, PLANS[plan].name);
       render();
+      renderPlans();
       $("#upgrade").close();
     }, 1200);
   }, 2000);
 }
 
-function reset(){
-  expr = ""; done = false; used = 0; presses = 0;
+function reset(initialExpr = ""){
+  expr = initialExpr; done = false; used = 0; presses = 0;
   limit = PLANS[plan].uses();
 }
 
 function showQueue(){
-  queueN = 18122026;
-  $("#queueText").textContent = t("queue", queueN);
+  $("#queueText").textContent = t("queue", QUEUE_SIZE);
   $("#queue").showModal();
+}
+
+function shakeKey(btn){
+  if(!btn) return;
+  btn.classList.remove("shake");
+  void btn.offsetWidth;
+  btn.classList.add("shake");
 }
 
 /* 按键处理 */
 function press(k, btn){
   if(banned){
-    if(btn){
-      btn.classList.remove("shake");
-      void btn.offsetWidth;
-      btn.classList.add("shake");
-    }
+    shakeKey(btn);
     return log(T.banned);
   }
   if(k === "AC"){
@@ -351,11 +370,7 @@ function press(k, btn){
     return render();
   }
   if(isLocked(k)){
-    if(btn){
-      btn.classList.remove("shake");
-      void btn.offsetWidth;
-      btn.classList.add("shake");
-    }
+    shakeKey(btn);
     if(!PLANS[plan].ops.includes(k) && !/^[\d.=]$/.test(k)){
       const target = PLANS.plus.ops.includes(k) ? "Plus" : "Max";
       $("#needText").textContent = t("need", target);
@@ -368,13 +383,15 @@ function press(k, btn){
   /* Max 一用 × ÷ √ % 就直接合规复核 */
   if(PREMIUM.includes(k) && plan === "max"){
     banned = true;
-    log(T.banned);
     log(T.locked, k);
+    log(T.banned);
     render();
     return $("#robot").showModal();
   }
 
   if(k === "="){
+    if(!expr) expr = "0";
+    if(done) return render();
     const v = calc(expr);
     if(Number.isNaN(v)) return log(T.bad);
     expr = v < 0 ? `(${v})` : String(v);
@@ -387,8 +404,9 @@ function press(k, btn){
   const before = expr;
   if(/^[\d.]$/.test(k)){
     if(done) expr = "";
+    const sci = /e[+-]?\d+$/i.test(expr);
     const cur = expr.match(/[\d.]*$/)[0];
-    if(/[)%]$/.test(expr) || expr.length >= 40 || (k === "." && cur.includes("."))) return;
+    if(/[)%]$/.test(expr) || expr.length >= 40 || (k === "." && (cur.includes(".") || sci))) return;
     if(cur === "0" && k !== ".") expr = expr.slice(0, -1);
     expr += (k === "." && !cur ? "0." : k);
   } else if(k === "±"){
@@ -400,49 +418,70 @@ function press(k, btn){
     else if(!/[)%.]$/.test(expr)) expr += "√";
   } else if(k === "%"){
     if(/[\d)]$/.test(expr)) expr += "%";
-  } else if(!expr.endsWith("√")){
+  } else if(!expr.endsWith("√") && expr.length < 40){
     expr = /[+\-×÷]$/.test(expr) ? expr.slice(0, -1) + k : (expr || "0") + k;
   }
 
   done = false;
   if(expr !== before){
     presses++;
-    if(Math.random() < .35) log(JOKES[rand(0, JOKES.length - 1)]);
+    if(Math.random() < .35) log(randomJoke());
   }
   render();
 }
 
 /* 初始化 */
+const keyBtns = {};
 KEYS.forEach(k => {
   const b = document.createElement("button");
   b.className = "key" + (/^[\d.]$/.test(k) ? " num" : "");
   b.dataset.k = k;
   b.textContent = k === "±" ? "+/-" : k;
   b.onclick = () => press(k, b);
+  keyBtns[k] = b;
   $("#keys").append(b);
+});
+
+/* 桌面键盘支持 */
+document.addEventListener("keydown", e => {
+  if(document.querySelector("dialog[open]")) return;
+  const map = {"*":"×","/":"÷","Enter":"=","Escape":"AC","c":"AC","C":"AC"};
+  const k = map[e.key] ?? e.key;
+  if(keyBtns[k]){
+    e.preventDefault();
+    press(k, keyBtns[k]);
+  }
 });
 
 $("#planBtn").onclick = () => {
   log(JOKES[3]);
+  renderPlans();
   $("#upgrade").showModal();
 };
 $("#langBtn").onclick = () => {
   lang = 1 - lang;
   render();
+  renderPlans();
   renderLog();
 };
 $("#fold").onclick = () => {
-  $("#app").classList.toggle("closed");
-  render();
-  renderLog();
+  const closed = $("#app").classList.toggle("closed");
+  $("#fold").textContent = t(closed ? "open" : "fold");
+  $("#fold").setAttribute("aria-expanded", !closed);
 };
 $("#goPlans").onclick = () => {
   $("#need").close();
+  renderPlans();
   $("#upgrade").showModal();
 };
 $("#upgrade").addEventListener("cancel", e => { if(payState) e.preventDefault(); });
 $("#upgrade").addEventListener("close", () => {
   if(!payState){ pending = null; renderPlans(); }
+});
+$("#robot").addEventListener("cancel", e => {
+  e.preventDefault();
+  $("#robot").close();
+  showQueue();
 });
 $("#appeal").onclick = () => {
   $("#robot").close();
@@ -451,16 +490,17 @@ $("#appeal").onclick = () => {
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
 
 /* 启动 */
-reset();
-expr = "1+1";
+reset("1+1");
 render();
 log(T.hello);
 log(T.policy);
 log(JOKES[0]);
 
-/* 每 7 秒随机冒一句内部心情 */
+/* 每 7 秒随机冒一句内部心情（后台标签页或终端收起时暂停） */
 setInterval(() => {
-  if(!banned && Math.random() < .45) log(JOKES[rand(0, JOKES.length - 1)]);
+  if(!banned && !document.hidden && !$("#app").classList.contains("closed") && Math.random() < .45){
+    log(randomJoke());
+  }
 }, 7000);
 </script>
 </body>
